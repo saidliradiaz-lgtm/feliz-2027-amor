@@ -473,7 +473,7 @@
       align-items: center;
       justify-content: flex-end;
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
       opacity: 0;
       transform: translateY(24px);
       transition: opacity 1.2s ease 0.45s, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
@@ -486,7 +486,7 @@
 
     .bouquet-stage {
       position: relative;
-      width: min(92vw, 390px);
+      width: min(94vw, 430px);
       height: clamp(220px, 37dvh, 320px);
       display: flex;
       align-items: flex-end;
@@ -527,16 +527,22 @@
       animation: breezeLeft 5.4s ease-in-out infinite;
     }
 
-    .sway-center {
+    .sway-center-left {
       transform-box: view-box;
       transform-origin: 50% 93%;
-      animation: breezeCenter 6.1s ease-in-out -1.4s infinite;
+      animation: breezeCenter 6.1s ease-in-out -1.2s infinite;
+    }
+
+    .sway-center-right {
+      transform-box: view-box;
+      transform-origin: 50% 93%;
+      animation: breezeRight 6.4s ease-in-out -2.4s infinite;
     }
 
     .sway-right {
       transform-box: view-box;
       transform-origin: 50% 92%;
-      animation: breezeRight 5.7s ease-in-out -2.8s infinite;
+      animation: breezeLeft 5.7s ease-in-out -3.5s infinite;
     }
 
     .foliage-sway {
@@ -840,12 +846,12 @@
       </div>
     </section>
 
-    <!-- 1. Elemento central: Ramo estilizado de 3 flores amarillas interactivas -->
-    <section class="bouquet-wrapper" aria-label="Ramo de tres flores amarillas interactivas">
+    <!-- 1. Elemento central: Ramo estilizado de 4 flores amarillas interactivas -->
+    <section class="bouquet-wrapper" aria-label="Ramo de cuatro flores amarillas interactivas">
       <div class="bouquet-stage">
         <div class="bouquet-glow" aria-hidden="true"></div>
 
-        <svg class="bouquet-svg" viewBox="0 0 420 335" xmlns="http://www.w3.org/2000/svg">
+        <svg class="bouquet-svg" viewBox="0 0 480 335" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <!-- Gradientes de pétalos amarillos brillantes -->
             <linearGradient id="petalOuter" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -944,94 +950,117 @@
 
           <!-- Hojas esmeralda de fondo del ramo -->
           <g class="foliage-sway" opacity="0.92">
-            <path d="M210,292 C175,262 142,248 122,216 C154,218 186,242 210,282 Z" fill="url(#leafDeep)" />
-            <path d="M210,292 C245,262 278,248 298,216 C266,218 234,242 210,282 Z" fill="url(#leafDeep)" />
-            <path d="M210,286 C188,242 172,202 175,168 C194,194 204,235 210,278 Z" fill="url(#leafDeep)" opacity="0.75" />
-            <path d="M210,286 C232,242 248,202 245,168 C226,194 216,235 210,278 Z" fill="url(#leafDeep)" opacity="0.75" />
+            <path d="M240,294 C202,264 164,248 140,214 C174,218 210,242 240,284 Z" fill="url(#leafDeep)" />
+            <path d="M240,294 C278,264 316,248 340,214 C306,218 270,242 240,284 Z" fill="url(#leafDeep)" />
+            <path d="M240,288 C216,244 198,202 202,168 C222,194 233,236 240,280 Z" fill="url(#leafDeep)" opacity="0.76" />
+            <path d="M240,288 C264,244 282,202 278,168 C258,194 247,236 240,280 Z" fill="url(#leafDeep)" opacity="0.76" />
           </g>
 
-          <!-- ==================== FLOR 1 (IZQUIERDA) ==================== -->
+          <!-- ==================== FLOR 1 (EXTREMA IZQUIERDA) ==================== -->
           <g class="sway-left">
-            <g class="flower-unit" data-flower="0" role="button" tabindex="0" aria-label="Flor izquierda: descubrir primer mensaje">
+            <g class="flower-unit" data-flower="0" role="button" tabindex="0" aria-label="Primera flor: descubrir primer mensaje">
               <!-- Tallo verde curvo -->
-              <path d="M210,312 C192,272 145,208 104,128" fill="none" stroke="url(#stemGrad)" stroke-width="6.5" stroke-linecap="round" />
+              <path d="M240,312 C206,274 138,220 78,146" fill="none" stroke="url(#stemGrad)" stroke-width="6.2" stroke-linecap="round" />
               <!-- Hojas esmeralda con nervadura -->
-              <path d="M164,232 C132,226 104,205 94,182 C122,184 150,202 164,232 Z" fill="url(#leafEmerald)" />
-              <path d="M161,229 C138,214 116,198 99,185" fill="none" stroke="#a7f3d0" stroke-width="1" stroke-linecap="round" opacity="0.65" />
-              <path d="M144,196 C154,172 170,156 186,148 C178,170 164,188 144,196 Z" fill="url(#leafEmerald)" />
+              <path d="M166,244 C132,240 104,222 92,198 C122,198 150,214 166,244 Z" fill="url(#leafEmerald)" />
+              <path d="M163,241 C139,227 116,213 97,201" fill="none" stroke="#a7f3d0" stroke-width="1" stroke-linecap="round" opacity="0.65" />
+              <path d="M138,210 C145,186 158,170 174,162 C168,184 156,200 138,210 Z" fill="url(#leafEmerald)" />
 
               <!-- Halo y corola amarilla -->
-              <circle class="flower-halo" cx="104" cy="128" r="68" fill="url(#blossomHalo)" />
-              <g class="flower-blossom flower-blossom-left">
-                <g transform="translate(104, 128) rotate(-16) scale(0.95)">
+              <circle class="flower-halo" cx="78" cy="146" r="65" fill="url(#blossomHalo)" />
+              <g class="flower-blossom">
+                <g transform="translate(78, 146) rotate(-20) scale(0.91)">
                   <use href="#yellowFlowerHead" />
                 </g>
               </g>
 
               <!-- Área táctil generosa para móvil -->
-              <path class="flower-hit-area" d="M172,245 C148,208 126,168 104,128" fill="none" stroke-width="26" stroke-linecap="round" />
-              <circle class="flower-hit-area" cx="104" cy="128" r="57" />
+              <path class="flower-hit-area" d="M174,252 C142,218 110,182 78,146" fill="none" stroke-width="24" stroke-linecap="round" />
+              <circle class="flower-hit-area" cx="78" cy="146" r="54" />
             </g>
           </g>
 
-          <!-- ==================== FLOR 3 (DERECHA) ==================== -->
+          <!-- ==================== FLOR 4 (EXTREMA DERECHA) ==================== -->
           <g class="sway-right">
-            <g class="flower-unit" data-flower="2" role="button" tabindex="0" aria-label="Flor derecha: descubrir tercer mensaje">
+            <g class="flower-unit" data-flower="3" role="button" tabindex="0" aria-label="Cuarta flor: descubrir cuarto mensaje">
               <!-- Tallo verde curvo -->
-              <path d="M210,312 C228,272 275,208 316,128" fill="none" stroke="url(#stemGrad)" stroke-width="6.5" stroke-linecap="round" />
+              <path d="M240,312 C274,274 342,220 402,146" fill="none" stroke="url(#stemGrad)" stroke-width="6.2" stroke-linecap="round" />
               <!-- Hojas esmeralda con nervadura -->
-              <path d="M256,232 C288,226 316,205 326,182 C298,184 270,202 256,232 Z" fill="url(#leafEmerald)" />
-              <path d="M259,229 C282,214 304,198 321,185" fill="none" stroke="#a7f3d0" stroke-width="1" stroke-linecap="round" opacity="0.65" />
-              <path d="M276,196 C266,172 250,156 234,148 C242,170 256,188 276,196 Z" fill="url(#leafEmerald)" />
+              <path d="M314,244 C348,240 376,222 388,198 C358,198 330,214 314,244 Z" fill="url(#leafEmerald)" />
+              <path d="M317,241 C341,227 364,213 383,201" fill="none" stroke="#a7f3d0" stroke-width="1" stroke-linecap="round" opacity="0.65" />
+              <path d="M342,210 C335,186 322,170 306,162 C312,184 324,200 342,210 Z" fill="url(#leafEmerald)" />
 
               <!-- Halo y corola amarilla -->
-              <circle class="flower-halo" cx="316" cy="128" r="68" fill="url(#blossomHalo)" />
-              <g class="flower-blossom flower-blossom-right">
-                <g transform="translate(316, 128) rotate(16) scale(0.95)">
+              <circle class="flower-halo" cx="402" cy="146" r="65" fill="url(#blossomHalo)" />
+              <g class="flower-blossom">
+                <g transform="translate(402, 146) rotate(20) scale(0.91)">
                   <use href="#yellowFlowerHead" />
                 </g>
               </g>
 
               <!-- Área táctil generosa para móvil -->
-              <path class="flower-hit-area" d="M248,245 C272,208 294,168 316,128" fill="none" stroke-width="26" stroke-linecap="round" />
-              <circle class="flower-hit-area" cx="316" cy="128" r="57" />
+              <path class="flower-hit-area" d="M306,252 C338,218 370,182 402,146" fill="none" stroke-width="24" stroke-linecap="round" />
+              <circle class="flower-hit-area" cx="402" cy="146" r="54" />
             </g>
           </g>
 
-          <!-- ==================== FLOR 2 (CENTRO) ==================== -->
-          <g class="sway-center">
-            <g class="flower-unit" data-flower="1" role="button" tabindex="0" aria-label="Flor central: descubrir segundo mensaje">
-              <!-- Tallo central -->
-              <path d="M210,316 C207,246 213,168 210,84" fill="none" stroke="url(#stemGrad)" stroke-width="7" stroke-linecap="round" />
-              <!-- Hojas esmeralda centrales -->
-              <path d="M209,224 C182,206 168,184 166,162 C188,172 202,194 209,224 Z" fill="url(#leafEmerald)" />
-              <path d="M207,220 C191,200 179,183 170,167" fill="none" stroke="#a7f3d0" stroke-width="1" stroke-linecap="round" opacity="0.65" />
-              <path d="M211,198 C238,182 252,160 254,138 C232,148 218,168 211,198 Z" fill="url(#leafEmerald)" />
-              <path d="M213,194 C229,176 241,159 250,143" fill="none" stroke="#a7f3d0" stroke-width="1" stroke-linecap="round" opacity="0.65" />
+          <!-- ==================== FLOR 2 (CENTRO-IZQUIERDA) ==================== -->
+          <g class="sway-center-left">
+            <g class="flower-unit" data-flower="1" role="button" tabindex="0" aria-label="Segunda flor: descubrir segundo mensaje">
+              <!-- Tallo central izquierdo -->
+              <path d="M240,315 C226,252 204,170 184,88" fill="none" stroke="url(#stemGrad)" stroke-width="6.8" stroke-linecap="round" />
+              <!-- Hojas esmeralda -->
+              <path d="M214,224 C188,208 172,188 168,166 C190,174 206,196 214,224 Z" fill="url(#leafEmerald)" />
+              <path d="M212,220 C196,202 183,186 173,171" fill="none" stroke="#a7f3d0" stroke-width="1" stroke-linecap="round" opacity="0.65" />
+              <path d="M204,188 C220,170 232,152 234,134 C218,144 208,164 204,188 Z" fill="url(#leafEmerald)" />
 
-              <!-- Halo y corola amarilla principal -->
-              <circle class="flower-halo" cx="210" cy="84" r="74" fill="url(#blossomHalo)" />
-              <g class="flower-blossom flower-blossom-center">
-                <g transform="translate(210, 84) scale(1.06)">
+              <!-- Halo y corola amarilla -->
+              <circle class="flower-halo" cx="184" cy="88" r="71" fill="url(#blossomHalo)" />
+              <g class="flower-blossom">
+                <g transform="translate(184, 88) rotate(-6) scale(0.99)">
                   <use href="#yellowFlowerHead" />
                 </g>
               </g>
 
               <!-- Área táctil generosa para móvil -->
-              <path class="flower-hit-area" d="M210,242 L210,84" fill="none" stroke-width="26" stroke-linecap="round" />
-              <circle class="flower-hit-area" cx="210" cy="84" r="58" />
+              <path class="flower-hit-area" d="M222,240 C210,190 196,138 184,88" fill="none" stroke-width="24" stroke-linecap="round" />
+              <circle class="flower-hit-area" cx="184" cy="88" r="55" />
+            </g>
+          </g>
+
+          <!-- ==================== FLOR 3 (CENTRO-DERECHA) ==================== -->
+          <g class="sway-center-right">
+            <g class="flower-unit" data-flower="2" role="button" tabindex="0" aria-label="Tercera flor: descubrir tercer mensaje">
+              <!-- Tallo central derecho -->
+              <path d="M240,315 C254,252 276,170 296,88" fill="none" stroke="url(#stemGrad)" stroke-width="6.8" stroke-linecap="round" />
+              <!-- Hojas esmeralda -->
+              <path d="M266,224 C292,208 308,188 312,166 C290,174 274,196 266,224 Z" fill="url(#leafEmerald)" />
+              <path d="M268,220 C284,202 297,186 307,171" fill="none" stroke="#a7f3d0" stroke-width="1" stroke-linecap="round" opacity="0.65" />
+              <path d="M276,188 C260,170 248,152 246,134 C262,144 272,164 276,188 Z" fill="url(#leafEmerald)" />
+
+              <!-- Halo y corola amarilla -->
+              <circle class="flower-halo" cx="296" cy="88" r="71" fill="url(#blossomHalo)" />
+              <g class="flower-blossom">
+                <g transform="translate(296, 88) rotate(6) scale(0.99)">
+                  <use href="#yellowFlowerHead" />
+                </g>
+              </g>
+
+              <!-- Área táctil generosa para móvil -->
+              <path class="flower-hit-area" d="M258,240 C270,190 284,138 296,88" fill="none" stroke-width="24" stroke-linecap="round" />
+              <circle class="flower-hit-area" cx="296" cy="88" r="55" />
             </g>
           </g>
 
           <!-- Base de tallos cruzados y lazo dorado elegante -->
           <g class="foliage-sway">
-            <path d="M196,326 L210,292 L224,326" fill="none" stroke="url(#stemGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M224,327 L240,293 L256,327" fill="none" stroke="url(#stemGrad)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" />
             <!-- Lazo dorado -->
-            <path d="M210,292 C192,278 176,284 180,296 C184,306 198,300 210,292 Z" fill="url(#ribbonGold)" opacity="0.95" />
-            <path d="M210,292 C228,278 244,284 240,296 C236,306 222,300 210,292 Z" fill="url(#ribbonGold)" opacity="0.95" />
-            <path d="M207,294 C199,308 192,319 186,328" fill="none" stroke="url(#ribbonGold)" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M213,294 C221,308 228,319 234,328" fill="none" stroke="url(#ribbonGold)" stroke-width="3.2" stroke-linecap="round" />
-            <circle cx="210" cy="292" r="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+            <path d="M240,293 C222,279 206,285 210,297 C214,307 228,301 240,293 Z" fill="url(#ribbonGold)" opacity="0.95" />
+            <path d="M240,293 C258,279 274,285 270,297 C266,307 252,301 240,293 Z" fill="url(#ribbonGold)" opacity="0.95" />
+            <path d="M237,295 C229,309 222,320 216,329" fill="none" stroke="url(#ribbonGold)" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M243,295 C251,309 258,320 264,329" fill="none" stroke="url(#ribbonGold)" stroke-width="3.2" stroke-linecap="round" />
+            <circle cx="240" cy="293" r="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
           </g>
         </svg>
       </div>
@@ -1042,6 +1071,7 @@
         <span class="flower-dot" data-dot="0"></span>
         <span class="flower-dot" data-dot="1"></span>
         <span class="flower-dot" data-dot="2"></span>
+        <span class="flower-dot" data-dot="3"></span>
       </div>
     </section>
   </main>
@@ -1075,10 +1105,18 @@
           tilt: '-0.8deg',
           alt: 'Nuestra foto juntos - Tercera Flor',
           text: 'Eres como la primavera, porque desde que llegaste a mi vida, hasta los días más grises aprendieron a florecer. 🌸✨'
+        },
+        {
+          badge: '✦ Cuarta Flor ✦',
+          photo: 'foto4.jpg',
+          photoPos: 'center 18%',
+          tilt: '0.9deg',
+          alt: 'Nuestra foto juntos - Cuarta Flor',
+          text: 'Yo seré para ti, y tú serás para mí, este 2027 y siempre.'
         }
       ];
 
-      // Precargar las 3 fotos para que aparezcan al instante al tocar cada flor
+      // Precargar las 4 fotos para que aparezcan al instante al tocar cada flor
       FLOWER_MESSAGES.forEach((item) => {
         const preloadImg = new Image();
         preloadImg.src = item.photo;
@@ -1211,14 +1249,14 @@
         setTimeout(() => spawnFirework(width * 0.5, height * 0.19, true), 1300);
       });
 
-      /* ==================== INTERACCIÓN CON LAS 3 FLORES ==================== */
+      /* ==================== INTERACCIÓN CON LAS 4 FLORES ==================== */
       function showFlowerMessage(index, originX, originY) {
         const data = FLOWER_MESSAGES[index];
         if (!data) return;
 
-        // Marcar flor seleccionada y visitada
-        flowerUnits.forEach((el, idx) => {
-          el.classList.toggle('selected', idx === index);
+        // Marcar flor seleccionada y visitada según su data-flower
+        flowerUnits.forEach((el) => {
+          el.classList.toggle('selected', Number(el.getAttribute('data-flower')) === index);
         });
         if (flowerDots[index]) {
           flowerDots[index].classList.add('visited');
@@ -1229,7 +1267,7 @@
         spawnCanvasSparkBurst(originX, originY);
 
         // Sutil fuego artificial dorado de celebración arriba en el cielo
-        const skyX = width * (0.22 + index * 0.28) + (Math.random() - 0.5) * 50;
+        const skyX = width * (0.18 + index * 0.21) + (Math.random() - 0.5) * 45;
         const skyY = height * (0.16 + Math.random() * 0.12);
         spawnFirework(
           Math.max(50, Math.min(width - 50, skyX)),
