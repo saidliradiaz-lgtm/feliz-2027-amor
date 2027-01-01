@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>¡Feliz Año Nuevo 2027, mi amor! ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky-top: #02040c;
+      --sky-mid: #060d24;
+      --sky-bottom: #0c1738;
+      --gold-light: #fff6cc;
+      --gold-bright: #ffd95a;
+      --gold-warm: #ffb81c;
+      --gold-deep: #e08e00;
+      --text-cream: #fffdf5;
+      --text-soft: rgba(255, 248, 225, 0.86);
+      --glass-bg: linear-gradient(155deg, rgba(14, 22, 50, 0.86), rgba(28, 22, 12, 0.88));
+      --glass-border: rgba(255, 217, 90, 0.52);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--sky-top);
+      color: var(--text-cream);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      user-select: none;
+    }
+
+    body {
+      position: relative;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 95%, rgba(255, 196, 54, 0.14) 0%, rgba(255, 170, 0, 0.04) 45%, transparent 75%),
+        radial-gradient(circle at 50% 25%, rgba(22, 38, 88, 0.45) 0%, transparent 65%),
+        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 56%, var(--sky-bottom) 100%);
+    }
+
+    /* Lienzo de cielo nocturno, estrellas, chispas y fuegos artificiales */
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Capa para corazones y destellos flotantes al tocar las flores */
+    #fx-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 25;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* ==================== PANTALLA DE BIENVENIDA ==================== */
+    #welcome-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(16, 27, 64, 0.85) 0%, rgba(3, 6, 17, 0.96) 75%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+    }
+
+    #welcome-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 420px;
+      gap: 22px;
+      animation: floatGentle 4s ease-in-out infinite;
+    }
+
+    .welcome-year-badge {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      opacity: 0.9;
+      text-shadow: 0 0 14px rgba(255, 217, 90, 0.55);
+    }
+
+    .open-btn {
+      position: relative;
+      appearance: none;
+      border: 1.5px solid rgba(255, 219, 106, 0.72);
+      background: linear-gradient(135deg, rgba(35, 28, 12, 0.85) 0%, rgba(15, 23, 52, 0.92) 100%);
+      color: var(--gold-light);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: clamp(0.98rem, 2.8vw, 1.12rem);
+      font-weight: 500;
+      line-height: 1.45;
+      padding: 18px 30px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow:
+        0 0 25px rgba(255, 198, 58, 0.25),
+        0 10px 30px rgba(0, 0, 0, 0.55),
+        inset 0 0 18px rgba(255, 217, 90, 0.14);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      overflow: hidden;
+    }
+
+    .open-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 235, 150, 0.26),
+        transparent
+      );
+      transform: skewX(-22deg);
+      animation: btnShimmer 3.6s infinite;
+    }
+
+    .open-btn:hover,
+    .open-btn:focus-visible {
+      transform: translateY(-3px) scale(1.03);
+      border-color: #ffe885;
+      box-shadow:
+        0 0 36px rgba(255, 208, 70, 0.48),
+        0 14px 34px rgba(0, 0, 0, 0.65),
+        inset 0 0 22px rgba(255, 223, 110, 0.24);
+      outline: none;
+    }
+
+    .open-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ==================== BOTÓN FLOTANTE DISCRETO DE MÚSICA ==================== */
+    #music-toggle {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top, 14px));
+      right: max(14px, env(safe-area-inset-right, 14px));
+      z-index: 120;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 217, 90, 0.42);
+      background: rgba(10, 17, 40, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 12px rgba(255, 204, 51, 0.18);
+      opacity: 0.88;
+      transform: translateY(0);
+      pointer-events: auto;
+      transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #music-toggle:hover,
+    #music-toggle:focus-visible {
+      opacity: 1;
+      transform: scale(1.08);
+      border-color: rgba(255, 225, 115, 0.8);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5), 0 0 18px rgba(255, 208, 70, 0.4);
+      outline: none;
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 15px;
+    }
+
+    .eq-bar {
+      width: 2.5px;
+      background: var(--gold-bright);
+      border-radius: 2px;
+      height: 4px;
+      transition: height 0.2s ease, opacity 0.2s ease;
+    }
+
+    #music-toggle.playing .eq-bar:nth-child(1) {
+      animation: eqBounce 0.85s ease-in-out infinite;
+    }
+    #music-toggle.playing .eq-bar:nth-child(2) {
+      animation: eqBounce 0.65s ease-in-out 0.18s infinite;
+    }
+    #music-toggle.playing .eq-bar:nth-child(3) {
+      animation: eqBounce 0.95s ease-in-out 0.32s infinite;
+    }
+    #music-toggle.playing .eq-bar:nth-child(4) {
+      animation: eqBounce 0.75s ease-in-out 0.1s infinite;
+    }
+
+    #music-toggle:not(.playing) .eq-bars {
+      display: none;
+    }
+
+    .music-paused-icon {
+      display: none;
+      width: 18px;
+      height: 18px;
+      fill: var(--gold-light);
+      opacity: 0.82;
+    }
+
+    #music-toggle:not(.playing) .music-paused-icon {
+      display: block;
+    }
+
+    /* ==================== ESCENA PRINCIPAL ==================== */
+    .scene {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding:
+        max(22px, env(safe-area-inset-top, 20px))
+        16px
+        max(14px, env(safe-area-inset-bottom, 14px));
+    }
+
+    /* Encabezado / Mensaje Principal */
+    .hero-header {
+      text-align: center;
+      max-width: 820px;
+      padding: 4px 12px 0;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 1.1s ease 0.2s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+      pointer-events: none;
+    }
+
+    body.started .hero-header {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 5.2vw, 3.05rem);
+      line-height: 1.15;
+      color: var(--gold-light);
+      letter-spacing: 0.01em;
+      text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.92),
+        0 0 24px rgba(255, 204, 64, 0.45),
+        0 0 48px rgba(255, 179, 0, 0.22);
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.88rem, 2.35vw, 1.08rem);
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--text-soft);
+      max-width: 540px;
+      margin: 0 auto;
+      text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.95),
+        0 0 14px rgba(0, 0, 0, 0.8);
+    }
+
+    /* ==================== TARJETA EMERGENTE DE MENSAJE CON FOTO ==================== */
+    .card-stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        clamp(16px, 9dvh, 88px)
+        16px
+        clamp(16px, 13dvh, 115px);
+      z-index: 35;
+      pointer-events: none;
+    }
+
+    .message-card {
+      position: relative;
+      width: 100%;
+      max-width: min(90vw, 375px);
+      max-height: calc(100vh - 28px);
+      max-height: calc(100dvh - 28px);
+      overflow-x: hidden;
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding: 18px 20px 20px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(13, 20, 46, 0.92), rgba(26, 20, 11, 0.94));
+      border: 1.2px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.75),
+        0 0 32px rgba(255, 205, 65, 0.28),
+        inset 0 0 22px rgba(255, 223, 120, 0.09);
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(18px) scale(0.94);
+      transition:
+        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.42s ease;
+      pointer-events: none;
+    }
+
+    .message-card.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .message-card.switching {
+      transform: translateY(4px) scale(0.97);
+      opacity: 0.72;
+    }
+
+    .message-card::-webkit-scrollbar {
+      display: none;
+    }
+
+    .message-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255, 238, 165, 0.78), rgba(255, 190, 40, 0.16), rgba(255, 238, 165, 0.58));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Marco estilo Polaroid romántico con bordes redondeados y brillo dorado suave */
+    .polaroid-frame {
+      position: relative;
+      width: 100%;
+      max-width: 294px;
+      margin: 2px auto 12px;
+      padding: 8px 8px 14px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #fffdf7 0%, #f9edd2 100%);
+      border: 1px solid rgba(255, 224, 130, 0.85);
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.52),
+        0 0 22px rgba(255, 210, 75, 0.36);
+      transform: rotate(var(--polaroid-tilt, -0.8deg));
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+    }
+
+    .polaroid-frame:hover {
+      transform: rotate(0deg) scale(1.015);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.58),
+        0 0 28px rgba(255, 218, 95, 0.52);
+    }
+
+    .card-photo {
+      display: block;
+      width: 100%;
+      max-height: 220px;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center 30%;
+      border-radius: 10px;
+      background: #141b33;
+      box-shadow: inset 0 0 0 1px rgba(180, 140, 50, 0.18);
+    }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      text-shadow: 0 0 10px rgba(255, 217, 90, 0.45);
+    }
+
+    .card-text {
+      font-size: clamp(0.93rem, 2.5vw, 1.06rem);
+      font-weight: 400;
+      line-height: 1.5;
+      color: #fffdf7;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+      padding: 0 4px;
+    }
+
+    .card-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 220, 105, 0.48);
+      background: rgba(10, 16, 38, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: rgba(255, 246, 215, 0.95);
+      font-size: 0.95rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      transition: background 0.25s ease, transform 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card-close:hover,
+    .card-close:focus-visible {
+      background: rgba(255, 217, 90, 0.2);
+      border-color: rgba(255, 224, 115, 0.7);
+      color: #ffffff;
+      transform: scale(1.08);
+      outline: none;
+    }
+
+    /* ==================== RAMO DE 3 FLORES AMARILLAS ==================== */
+    .bouquet-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      width: 100%;
+      max-width: 440px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1.2s ease 0.45s, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+    }
+
+    body.started .bouquet-wrapper {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bouquet-stage {
+      position: relative;
+      width: min(92vw, 390px);
+      height: clamp(220px, 37dvh, 320px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* Resplandor cálido detrás del ramo */
+    .bouquet-glow {
+      position: absolute;
+      bottom: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78%;
+      height: 75%;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(255, 210, 68, 0.25) 0%,
+        rgba(255, 180, 20, 0.1) 48%,
+        transparent 74%
+      );
+      filter: blur(12px);
+      pointer-events: none;
+      animation: pulseGlow 4.5s ease-in-out infinite;
+    }
+
+    .bouquet-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    /* Brisa nocturna suave en cada flor y follaje */
+    .sway-left {
+      transform-box: view-box;
+      transform-origin: 50% 92%;
+      animation: breezeLeft 5.4s ease-in-out infinite;
+    }
+
+    .sway-center {
+      transform-box: view-box;
+      transform-origin: 50% 93%;
+      animation: breezeCenter 6.1s ease-in-out -1.4s infinite;
+    }
+
+    .sway-right {
+      transform-box: view-box;
+      transform-origin: 50% 92%;
+      animation: breezeRight 5.7s ease-in-out -2.8s infinite;
+    }
+
+    .foliage-sway {
+      transform-box: view-box;
+      transform-origin: 50% 93%;
+      animation: breezeFoliage 6.6s ease-in-out -0.9s infinite;
+    }
+
+    /* Interacción de cada flor */
+    .flower-unit {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .flower-blossom {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), filter 0.36s ease;
+      filter: drop-shadow(0 0 11px rgba(255, 205, 45, 0.55));
+    }
+
+    .flower-halo {
+      opacity: 0.25;
+      transition: opacity 0.36s ease, transform 0.36s ease;
+    }
+
+    .flower-unit:hover .flower-blossom,
+    .flower-unit:focus-visible .flower-blossom {
+      transform: scale(1.11);
+      filter: drop-shadow(0 0 20px rgba(255, 226, 95, 0.95)) brightness(1.08);
+    }
+
+    .flower-unit:hover .flower-halo,
+    .flower-unit:focus-visible .flower-halo,
+    .flower-unit.selected .flower-halo {
+      opacity: 0.72;
+    }
+
+    .flower-unit.selected .flower-blossom {
+      transform: scale(1.13);
+      filter: drop-shadow(0 0 24px rgba(255, 232, 115, 1)) brightness(1.1);
+    }
+
+    .flower-unit:active .flower-blossom {
+      transform: scale(0.97);
+    }
+
+    /* Área táctil amplia y cómoda en celulares */
+    .flower-hit-area {
+      fill: transparent;
+      stroke: transparent;
+      pointer-events: all;
+    }
+
+    /* Indicador visual inferior */
+    .bouquet-hint {
+      margin-top: 6px;
+      font-size: clamp(0.8rem, 2.2vw, 0.92rem);
+      font-weight: 400;
+      color: rgba(255, 243, 201, 0.84);
+      letter-spacing: 0.02em;
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 14px rgba(255, 206, 70, 0.35);
+      animation: hintPulse 3.2s ease-in-out infinite;
+    }
+
+    .flower-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .flower-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 222, 112, 0.28);
+      border: 1px solid rgba(255, 222, 112, 0.5);
+      transition: background 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+    }
+
+    .flower-dot.visited {
+      background: var(--gold-bright);
+      box-shadow: 0 0 8px rgba(255, 217, 90, 0.9);
+      transform: scale(1.2);
+    }
+
+    /* Partículas DOM (corazones y destellos dorados al tocar una flor) */
+    .floating-particle {
+      position: absolute;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+      font-size: 16px;
+      filter: drop-shadow(0 0 8px rgba(255, 215, 70, 0.85));
+      animation: particleRise var(--dur, 1.5s) cubic-bezier(0.16, 0.84, 0.32, 1) forwards;
+    }
+
+    /* ==================== ANIMACIONES ==================== */
+    @keyframes breezeLeft {
+      0%, 100% { transform: rotate(-2.4deg); }
+      50% { transform: rotate(2.1deg); }
+    }
+
+    @keyframes breezeCenter {
+      0%, 100% { transform: rotate(-1.8deg); }
+      50% { transform: rotate(2.2deg); }
+    }
+
+    @keyframes breezeRight {
+      0%, 100% { transform: rotate(2.3deg); }
+      50% { transform: rotate(-2.1deg); }
+    }
+
+    @keyframes breezeFoliage {
+      0%, 100% { transform: rotate(-1.2deg); }
+      50% { transform: rotate(1.3deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.78; transform: translateX(-50%) scale(0.97); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.05); }
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes btnShimmer {
+      0% { left: -120%; }
+      45%, 100% { left: 160%; }
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+
+    @keyframes particleRise {
+      0% {
+        opacity: 0;
+        transform: translate(var(--x0), var(--y0)) scale(0.4) rotate(0deg);
+      }
+      18% {
+        opacity: 1;
+        transform: translate(calc(var(--x0) + var(--dx) * 0.25), calc(var(--y0) + var(--dy) * 0.25)) scale(1.1) rotate(var(--rotMid));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(var(--x0) + var(--dx)), calc(var(--y0) + var(--dy))) scale(0.75) rotate(var(--rotEnd));
+      }
+    }
+
+    /* ==================== RESPONSIVIDAD COMPACTA / LANDSCAPE ==================== */
+    @media (max-height: 670px) {
+      .scene {
+        padding-top: 12px;
+        padding-bottom: 10px;
+      }
+      .hero-title {
+        font-size: clamp(1.45rem, 4.5vw, 2.2rem);
+        margin-bottom: 4px;
+      }
+      .hero-subtitle {
+        font-size: clamp(0.8rem, 2.1vw, 0.95rem);
+      }
+      .card-stage {
+        padding: 14px;
+      }
+      .message-card {
+        padding: 14px 18px 16px;
+      }
+      .polaroid-frame {
+        max-width: 260px;
+        padding: 6px 6px 11px;
+        margin-bottom: 9px;
+      }
+      .card-photo {
+        max-height: 190px;
+      }
+      .card-badge {
+        margin-bottom: 4px;
+        font-size: 0.88rem;
+      }
+      .card-text {
+        font-size: 0.91rem;
+        line-height: 1.42;
+      }
+      .bouquet-stage {
+        height: clamp(175px, 34dvh, 245px);
+      }
+    }
+
+    @media (max-height: 520px) {
+      .hero-header {
+        max-width: 560px;
+      }
+      .hero-title {
+        font-size: 1.32rem;
+      }
+      .hero-subtitle {
+        font-size: 0.78rem;
+        line-height: 1.35;
+      }
+      .card-stage {
+        padding: 10px;
+      }
+      .polaroid-frame {
+        max-width: 195px;
+        padding: 5px 5px 9px;
+        margin-bottom: 6px;
+      }
+      .card-photo {
+        max-height: 138px;
+      }
+      .bouquet-stage {
+        height: 155px;
+      }
+      .bouquet-hint {
+        margin-top: 2px;
+        font-size: 0.75rem;
+      }
+      .flower-dots {
+        display: none;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .open-btn {
+        padding: 16px 22px;
+        font-size: 0.94rem;
+      }
+      .message-card {
+        padding: 16px 18px;
+      }
+      .card-text {
+        padding: 0 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Audio oculto en bucle: 'ADMV' de Maluma (archivo local admv.mp3) -->
+  <audio id="bg-music" src="admv.mp3" loop preload="auto" hidden style="display: none;"></audio>
+
+  <!-- Cielo nocturno animado: estrellas, chispas doradas y fuegos artificiales -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Capa de partículas interactivas (corazones y destellos) -->
+  <div id="fx-layer" aria-hidden="true"></div>
+
+  <!-- Pantalla inicial minimalista -->
+  <div id="welcome-screen" role="dialog" aria-modal="true" aria-label="Bienvenida Año Nuevo 2027">
+    <div class="welcome-content">
+      <span class="welcome-year-badge">✦ 2027 ✦</span>
+      <button id="open-surprise-btn" class="open-btn" type="button">
+        Toca para abrir tu sorpresa de Año Nuevo 💛
+      </button>
+    </div>
+  </div>
+
+  <!-- Botón flotante discreto para reproducir / pausar música (ADMV - Maluma) -->
+  <button id="music-toggle" type="button" aria-label="Reproducir música: ADMV - Maluma" title="Reproducir / Pausar música (ADMV - Maluma)">
+    <div class="eq-bars" aria-hidden="true">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </div>
+    <svg class="music-paused-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6ZM10 19a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"/>
+    </svg>
+  </button>
+
+  <!-- Escena Principal -->
+  <main class="scene">
+    <!-- 3. Mensaje principal de Año Nuevo -->
+    <header class="hero-header">
+      <h1 class="hero-title">¡Feliz Año Nuevo 2027, mi amor!&nbsp;✨</h1>
+      <p class="hero-subtitle">
+        Gracias por iluminar mi vida. Que este nuevo año nos regale muchos más momentos juntos.
+      </p>
+    </header>
+
+    <!-- 2. Tarjeta / Burbuja luminosa con foto y mensaje de cada flor -->
+    <section class="card-stage" aria-live="polite">
+      <div id="message-card" class="message-card" role="region" aria-label="Mensaje especial">
+        <button id="card-close-btn" class="card-close" type="button" aria-label="Cerrar mensaje">✕</button>
+        <div id="polaroid-frame" class="polaroid-frame">
+          <img id="card-photo" class="card-photo" src="foto1.jpg" alt="Foto nuestra" decoding="async" />
+        </div>
+        <div id="card-badge" class="card-badge">✦ Para ti ✦</div>
+        <p id="card-text" class="card-text"></p>
+      </div>
+    </section>
+
+    <!-- 1. Elemento central: Ramo estilizado de 3 flores amarillas interactivas -->
+    <section class="bouquet-wrapper" aria-label="Ramo de tres flores amarillas interactivas">
+      <div class="bouquet-stage">
+        <div class="bouquet-glow" aria-hidden="true"></div>
+
+        <svg class="bouquet-svg" viewBox="0 0 420 335" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Gradientes de pétalos amarillos brillantes -->
+            <linearGradient id="petalOuter" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff59d" />
+              <stop offset="55%" stop-color="#ffd54f" />
+              <stop offset="100%" stop-color="#f59e0b" />
+            </linearGradient>
+
+            <linearGradient id="petalInner" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffcf" />
+              <stop offset="50%" stop-color="#ffe066" />
+              <stop offset="100%" stop-color="#ffb300" />
+            </linearGradient>
+
+            <!-- Centro cálido dorado de la flor -->
+            <radialGradient id="flowerCenter" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#fff3b0" />
+              <stop offset="45%" stop-color="#f59e0b" />
+              <stop offset="85%" stop-color="#b45309" />
+              <stop offset="100%" stop-color="#78350f" />
+            </radialGradient>
+
+            <!-- Halo luminoso detrás de cada flor -->
+            <radialGradient id="blossomHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffe57f" stop-opacity="0.7" />
+              <stop offset="55%" stop-color="#ffca28" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#ffb300" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Gradientes de tallos verdes y hojas esmeralda -->
+            <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4ade80" />
+              <stop offset="45%" stop-color="#16a34a" />
+              <stop offset="100%" stop-color="#064e3b" />
+            </linearGradient>
+
+            <linearGradient id="leafEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6ee7b7" />
+              <stop offset="40%" stop-color="#10b981" />
+              <stop offset="100%" stop-color="#065f46" />
+            </linearGradient>
+
+            <linearGradient id="leafDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#34d399" />
+              <stop offset="55%" stop-color="#059669" />
+              <stop offset="100%" stop-color="#064e3b" />
+            </linearGradient>
+
+            <!-- Lazo dorado del ramo -->
+            <linearGradient id="ribbonGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff3b0" />
+              <stop offset="50%" stop-color="#ffd166" />
+              <stop offset="100%" stop-color="#d97706" />
+            </linearGradient>
+
+            <!-- Símbolo reutilizable de una corola de flor amarilla radiante -->
+            <g id="yellowFlowerHead">
+              <!-- Pétalos exteriores (12 pétalos) -->
+              <g fill="url(#petalOuter)">
+                <path d="M0,-8 C-10,-28 -9,-46 0,-56 C9,-46 10,-28 0,-8 Z" />
+                <path d="M0,-8 C-10,-28 -9,-46 0,-56 C9,-46 10,-28 0,-8 Z" transform="rotate(30)" />
+                <path d="M0,-8 C-10,-28 -9,-46 0,-56 C9,-46 10,-28 0,-8 Z" transform="rotate(60)" />
+                <path d="M0,-8 C-10,-28 -9,-46 0,-56 C9,-46 10,-28 0,-8 Z" transform="rotate(90)" />
+                <path d="M0,-8 C-10,-28 -9,-46 0,-56 C9,-46 10,-28 0,-8 Z" transform="rotate(120)" />
+                <path d="M0,-8 C-10,-28 -9,-46 0,-56 C9,-46 10,-28 0,-8 Z" transform="rotate(150)" />
+                <path d="M0,-8 C-10,-28 -9,-46 0,-56 C9,-46 10,-28 0,-8 Z" transform="rotate(180)" />
+                <path d="M0,-8 C-10,-28 -9,-46 0,-56 C9,-46 10,-28 0,-8 Z" transform="rotate(210)" />
+                <path d="M0,-8 C-10,-28 -9,-46 0,-56 C9,-46 10,-28 0,-8 Z" transform="rotate(240)" />
+                <path d="M0,-8 C-10,-28 -9,-46 0,-56 C9,-46 10,-28 0,-8 Z" transform="rotate(270)" />
+                <path d="M0,-8 C-10,-28 -9,-46 0,-56 C9,-46 10,-28 0,-8 Z" transform="rotate(300)" />
+                <path d="M0,-8 C-10,-28 -9,-46 0,-56 C9,-46 10,-28 0,-8 Z" transform="rotate(330)" />
+              </g>
+              <!-- Pétalos interiores luminosos (12 pétalos desfasados) -->
+              <g fill="url(#petalInner)" transform="rotate(15)">
+                <path d="M0,-6 C-8,-22 -7,-38 0,-47 C7,-38 8,-22 0,-6 Z" />
+                <path d="M0,-6 C-8,-22 -7,-38 0,-47 C7,-38 8,-22 0,-6 Z" transform="rotate(30)" />
+                <path d="M0,-6 C-8,-22 -7,-38 0,-47 C7,-38 8,-22 0,-6 Z" transform="rotate(60)" />
+                <path d="M0,-6 C-8,-22 -7,-38 0,-47 C7,-38 8,-22 0,-6 Z" transform="rotate(90)" />
+                <path d="M0,-6 C-8,-22 -7,-38 0,-47 C7,-38 8,-22 0,-6 Z" transform="rotate(120)" />
+                <path d="M0,-6 C-8,-22 -7,-38 0,-47 C7,-38 8,-22 0,-6 Z" transform="rotate(150)" />
+                <path d="M0,-6 C-8,-22 -7,-38 0,-47 C7,-38 8,-22 0,-6 Z" transform="rotate(180)" />
+                <path d="M0,-6 C-8,-22 -7,-38 0,-47 C7,-38 8,-22 0,-6 Z" transform="rotate(210)" />
+                <path d="M0,-6 C-8,-22 -7,-38 0,-47 C7,-38 8,-22 0,-6 Z" transform="rotate(240)" />
+                <path d="M0,-6 C-8,-22 -7,-38 0,-47 C7,-38 8,-22 0,-6 Z" transform="rotate(270)" />
+                <path d="M0,-6 C-8,-22 -7,-38 0,-47 C7,-38 8,-22 0,-6 Z" transform="rotate(300)" />
+                <path d="M0,-6 C-8,-22 -7,-38 0,-47 C7,-38 8,-22 0,-6 Z" transform="rotate(330)" />
+              </g>
+              <!-- Centro dorado con textura de polen brillante -->
+              <circle cx="0" cy="0" r="15.5" fill="url(#flowerCenter)" stroke="#fde68a" stroke-width="1.2" />
+              <circle cx="0" cy="0" r="10.5" fill="none" stroke="#fef08a" stroke-width="1" stroke-dasharray="2 3.2" opacity="0.85" />
+              <circle cx="-4" cy="-4" r="1.6" fill="#fffbeb" opacity="0.9" />
+              <circle cx="4.5" cy="-3" r="1.4" fill="#fffbeb" opacity="0.85" />
+              <circle cx="0" cy="4.8" r="1.5" fill="#fffbeb" opacity="0.85" />
+            </g>
+          </defs>
+
+          <!-- Hojas esmeralda de fondo del ramo -->
+          <g class="foliage-sway" opacity="0.92">
+            <path d="M210,292 C175,262 142,248 122,216 C154,218 186,242 210,282 Z" fill="url(#leafDeep)" />
+            <path d="M210,292 C245,262 278,248 298,216 C266,218 234,242 210,282 Z" fill="url(#leafDeep)" />
+            <path d="M210,286 C188,242 172,202 175,168 C194,194 204,235 210,278 Z" fill="url(#leafDeep)" opacity="0.75" />
+            <path d="M210,286 C232,242 248,202 245,168 C226,194 216,235 210,278 Z" fill="url(#leafDeep)" opacity="0.75" />
+          </g>
+
+          <!-- ==================== FLOR 1 (IZQUIERDA) ==================== -->
+          <g class="sway-left">
+            <g class="flower-unit" data-flower="0" role="button" tabindex="0" aria-label="Flor izquierda: descubrir primer mensaje">
+              <!-- Tallo verde curvo -->
+              <path d="M210,312 C192,272 145,208 104,128" fill="none" stroke="url(#stemGrad)" stroke-width="6.5" stroke-linecap="round" />
+              <!-- Hojas esmeralda con nervadura -->
+              <path d="M164,232 C132,226 104,205 94,182 C122,184 150,202 164,232 Z" fill="url(#leafEmerald)" />
+              <path d="M161,229 C138,214 116,198 99,185" fill="none" stroke="#a7f3d0" stroke-width="1" stroke-linecap="round" opacity="0.65" />
+              <path d="M144,196 C154,172 170,156 186,148 C178,170 164,188 144,196 Z" fill="url(#leafEmerald)" />
+
+              <!-- Halo y corola amarilla -->
+              <circle class="flower-halo" cx="104" cy="128" r="68" fill="url(#blossomHalo)" />
+              <g class="flower-blossom flower-blossom-left">
+                <g transform="translate(104, 128) rotate(-16) scale(0.95)">
+                  <use href="#yellowFlowerHead" />
+                </g>
+              </g>
+
+              <!-- Área táctil generosa para móvil -->
+              <path class="flower-hit-area" d="M172,245 C148,208 126,168 104,128" fill="none" stroke-width="26" stroke-linecap="round" />
+              <circle class="flower-hit-area" cx="104" cy="128" r="57" />
+            </g>
+          </g>
+
+          <!-- ==================== FLOR 3 (DERECHA) ==================== -->
+          <g class="sway-right">
+            <g class="flower-unit" data-flower="2" role="button" tabindex="0" aria-label="Flor derecha: descubrir tercer mensaje">
+              <!-- Tallo verde curvo -->
+              <path d="M210,312 C228,272 275,208 316,128" fill="none" stroke="url(#stemGrad)" stroke-width="6.5" stroke-linecap="round" />
+              <!-- Hojas esmeralda con nervadura -->
+              <path d="M256,232 C288,226 316,205 326,182 C298,184 270,202 256,232 Z" fill="url(#leafEmerald)" />
+              <path d="M259,229 C282,214 304,198 321,185" fill="none" stroke="#a7f3d0" stroke-width="1" stroke-linecap="round" opacity="0.65" />
+              <path d="M276,196 C266,172 250,156 234,148 C242,170 256,188 276,196 Z" fill="url(#leafEmerald)" />
+
+              <!-- Halo y corola amarilla -->
+              <circle class="flower-halo" cx="316" cy="128" r="68" fill="url(#blossomHalo)" />
+              <g class="flower-blossom flower-blossom-right">
+                <g transform="translate(316, 128) rotate(16) scale(0.95)">
+                  <use href="#yellowFlowerHead" />
+                </g>
+              </g>
+
+              <!-- Área táctil generosa para móvil -->
+              <path class="flower-hit-area" d="M248,245 C272,208 294,168 316,128" fill="none" stroke-width="26" stroke-linecap="round" />
+              <circle class="flower-hit-area" cx="316" cy="128" r="57" />
+            </g>
+          </g>
+
+          <!-- ==================== FLOR 2 (CENTRO) ==================== -->
+          <g class="sway-center">
+            <g class="flower-unit" data-flower="1" role="button" tabindex="0" aria-label="Flor central: descubrir segundo mensaje">
+              <!-- Tallo central -->
+              <path d="M210,316 C207,246 213,168 210,84" fill="none" stroke="url(#stemGrad)" stroke-width="7" stroke-linecap="round" />
+              <!-- Hojas esmeralda centrales -->
+              <path d="M209,224 C182,206 168,184 166,162 C188,172 202,194 209,224 Z" fill="url(#leafEmerald)" />
+              <path d="M207,220 C191,200 179,183 170,167" fill="none" stroke="#a7f3d0" stroke-width="1" stroke-linecap="round" opacity="0.65" />
+              <path d="M211,198 C238,182 252,160 254,138 C232,148 218,168 211,198 Z" fill="url(#leafEmerald)" />
+              <path d="M213,194 C229,176 241,159 250,143" fill="none" stroke="#a7f3d0" stroke-width="1" stroke-linecap="round" opacity="0.65" />
+
+              <!-- Halo y corola amarilla principal -->
+              <circle class="flower-halo" cx="210" cy="84" r="74" fill="url(#blossomHalo)" />
+              <g class="flower-blossom flower-blossom-center">
+                <g transform="translate(210, 84) scale(1.06)">
+                  <use href="#yellowFlowerHead" />
+                </g>
+              </g>
+
+              <!-- Área táctil generosa para móvil -->
+              <path class="flower-hit-area" d="M210,242 L210,84" fill="none" stroke-width="26" stroke-linecap="round" />
+              <circle class="flower-hit-area" cx="210" cy="84" r="58" />
+            </g>
+          </g>
+
+          <!-- Base de tallos cruzados y lazo dorado elegante -->
+          <g class="foliage-sway">
+            <path d="M196,326 L210,292 L224,326" fill="none" stroke="url(#stemGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Lazo dorado -->
+            <path d="M210,292 C192,278 176,284 180,296 C184,306 198,300 210,292 Z" fill="url(#ribbonGold)" opacity="0.95" />
+            <path d="M210,292 C228,278 244,284 240,296 C236,306 222,300 210,292 Z" fill="url(#ribbonGold)" opacity="0.95" />
+            <path d="M207,294 C199,308 192,319 186,328" fill="none" stroke="url(#ribbonGold)" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M213,294 C221,308 228,319 234,328" fill="none" stroke="url(#ribbonGold)" stroke-width="3.2" stroke-linecap="round" />
+            <circle cx="210" cy="292" r="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Indicador visual debajo de las flores -->
+      <p class="bouquet-hint">Toca cada flor para descubrir un mensaje ✨</p>
+      <div class="flower-dots" aria-hidden="true">
+        <span class="flower-dot" data-dot="0"></span>
+        <span class="flower-dot" data-dot="1"></span>
+        <span class="flower-dot" data-dot="2"></span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==================== DATOS DE LAS FOTOS Y MENSAJES ==================== */
+      const FLOWER_MESSAGES = [
+        {
+          badge: '✦ Primera Flor ✦',
+          photo: 'foto1.jpg',
+          photoPos: 'center 26%',
+          tilt: '-1.1deg',
+          alt: 'Nuestra foto juntos - Primera Flor',
+          text: 'Mi propósito favorito para este 2027 es seguir haciéndote feliz cada día. 💛'
+        },
+        {
+          badge: '✦ Segunda Flor ✦',
+          photo: 'foto2.jpg',
+          photoPos: 'center 24%',
+          tilt: '0.7deg',
+          alt: 'Nuestra foto juntos - Segunda Flor',
+          text: 'Eres el regalo más bonito que me dejó el año que termina. Te amo muchísimo. ✨'
+        },
+        {
+          badge: '✦ Tercera Flor ✦',
+          photo: 'foto3.jpg',
+          photoPos: 'center 45%',
+          tilt: '-0.8deg',
+          alt: 'Nuestra foto juntos - Tercera Flor',
+          text: 'Eres como la primavera, porque desde que llegaste a mi vida, hasta los días más grises aprendieron a florecer. 🌸✨'
+        }
+      ];
+
+      // Precargar las 3 fotos para que aparezcan al instante al tocar cada flor
+      FLOWER_MESSAGES.forEach((item) => {
+        const preloadImg = new Image();
+        preloadImg.src = item.photo;
+      });
+
+      /* ==================== REFERENCIAS DOM ==================== */
+      const welcomeScreen = document.getElementById('welcome-screen');
+      const openBtn = document.getElementById('open-surprise-btn');
+      const bgMusic = document.getElementById('bg-music');
+      const musicToggle = document.getElementById('music-toggle');
+      const flowerUnits = document.querySelectorAll('.flower-unit');
+      const flowerDots = document.querySelectorAll('.flower-dot');
+      const messageCard = document.getElementById('message-card');
+      const polaroidFrame = document.getElementById('polaroid-frame');
+      const cardPhoto = document.getElementById('card-photo');
+      const cardBadge = document.getElementById('card-badge');
+      const cardText = document.getElementById('card-text');
+      const cardCloseBtn = document.getElementById('card-close-btn');
+      const fxLayer = document.getElementById('fx-layer');
+      const canvas = document.getElementById('sky-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let sceneStarted = false;
+      let activeFlowerIndex = null;
+      let switchTimer = null;
+
+      /* ==================== AUDIO EN BUCLE: 'ADMV' - MALUMA (admv.mp3) ==================== */
+      let userPausedManually = false;
+      let autoUnlocked = false;
+
+      function isMusicCurrentlyPlaying() {
+        return !bgMusic.paused && !bgMusic.ended && bgMusic.readyState > 0;
+      }
+
+      function updateMusicButtonUI() {
+        const isPlaying = isMusicCurrentlyPlaying();
+        musicToggle.classList.toggle('playing', isPlaying);
+
+        if (bgMusic.error) {
+          musicToggle.setAttribute('aria-label', 'Coloca admv.mp3 en la carpeta para reproducir ADMV - Maluma');
+          musicToggle.setAttribute('title', 'Coloca el archivo admv.mp3 en esta carpeta para escuchar ADMV - Maluma');
+          return;
+        }
+
+        const label = isPlaying
+          ? 'Pausar música (ADMV - Maluma)'
+          : 'Reproducir música (ADMV - Maluma)';
+        musicToggle.setAttribute('aria-label', label);
+        musicToggle.setAttribute('title', label);
+      }
+
+      function tryPlayMusic() {
+        if (bgMusic.error) {
+          // Reintentar carga por si el usuario acaba de copiar admv.mp3 a la carpeta
+          bgMusic.load();
+        }
+        bgMusic.volume = 0.82;
+        const playPromise = bgMusic.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              autoUnlocked = true;
+              removeFirstInteractionListeners();
+              updateMusicButtonUI();
+            })
+            .catch(() => {
+              updateMusicButtonUI();
+            });
+        }
+      }
+
+      // Iniciar automáticamente al primer clic o toque en cualquier parte de la pantalla
+      function handleFirstScreenInteraction(e) {
+        if (autoUnlocked || userPausedManually) {
+          removeFirstInteractionListeners();
+          return;
+        }
+        // Si el primer clic fue directamente sobre el botón de música, su propio evento click lo gestiona
+        if (e && e.target && e.target.closest && e.target.closest('#music-toggle')) {
+          return;
+        }
+        tryPlayMusic();
+      }
+
+      function removeFirstInteractionListeners() {
+        document.removeEventListener('click', handleFirstScreenInteraction, true);
+        document.removeEventListener('touchstart', handleFirstScreenInteraction, true);
+        document.removeEventListener('keydown', handleFirstScreenInteraction, true);
+      }
+
+      document.addEventListener('click', handleFirstScreenInteraction, true);
+      document.addEventListener('touchstart', handleFirstScreenInteraction, { capture: true, passive: true });
+      document.addEventListener('keydown', handleFirstScreenInteraction, true);
+
+      // Intento suave al cargar por si el navegador tiene permitido el autoplay en la pestaña
+      tryPlayMusic();
+
+      musicToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (bgMusic.paused) {
+          userPausedManually = false;
+          tryPlayMusic();
+        } else {
+          userPausedManually = true;
+          autoUnlocked = true;
+          removeFirstInteractionListeners();
+          bgMusic.pause();
+          updateMusicButtonUI();
+        }
+      });
+
+      bgMusic.addEventListener('play', updateMusicButtonUI);
+      bgMusic.addEventListener('pause', updateMusicButtonUI);
+      bgMusic.addEventListener('error', updateMusicButtonUI);
+
+      /* ==================== APERTURA DE LA SORPRESA ==================== */
+      openBtn.addEventListener('click', () => {
+        if (sceneStarted) return;
+        sceneStarted = true;
+
+        welcomeScreen.classList.add('hidden');
+        document.body.classList.add('started');
+        if (!userPausedManually && bgMusic.paused) {
+          tryPlayMusic();
+        }
+
+        // Pequeña celebración inicial de fuegos artificiales dorados suaves
+        setTimeout(() => spawnFirework(width * 0.28, height * 0.26, true), 250);
+        setTimeout(() => spawnFirework(width * 0.72, height * 0.24, true), 750);
+        setTimeout(() => spawnFirework(width * 0.5, height * 0.19, true), 1300);
+      });
+
+      /* ==================== INTERACCIÓN CON LAS 3 FLORES ==================== */
+      function showFlowerMessage(index, originX, originY) {
+        const data = FLOWER_MESSAGES[index];
+        if (!data) return;
+
+        // Marcar flor seleccionada y visitada
+        flowerUnits.forEach((el, idx) => {
+          el.classList.toggle('selected', idx === index);
+        });
+        if (flowerDots[index]) {
+          flowerDots[index].classList.add('visited');
+        }
+
+        // Destellos y corazones dorados desde la flor tocada
+        emitRomanticBurst(originX, originY);
+        spawnCanvasSparkBurst(originX, originY);
+
+        // Sutil fuego artificial dorado de celebración arriba en el cielo
+        const skyX = width * (0.22 + index * 0.28) + (Math.random() - 0.5) * 50;
+        const skyY = height * (0.16 + Math.random() * 0.12);
+        spawnFirework(
+          Math.max(50, Math.min(width - 50, skyX)),
+          Math.max(50, skyY),
+          false
+        );
+
+        clearTimeout(switchTimer);
+
+        function applyCardContent(item) {
+          cardPhoto.src = item.photo;
+          cardPhoto.alt = item.alt;
+          cardPhoto.style.objectPosition = item.photoPos || 'center 30%';
+          polaroidFrame.style.setProperty('--polaroid-tilt', item.tilt || '-0.8deg');
+          cardBadge.textContent = item.badge;
+          cardText.textContent = item.text;
+        }
+
+        // Si ya había otra flor abierta, transición suave de cambio
+        if (activeFlowerIndex !== null && activeFlowerIndex !== index && messageCard.classList.contains('active')) {
+          messageCard.classList.add('switching');
+          switchTimer = setTimeout(() => {
+            applyCardContent(data);
+            messageCard.classList.remove('switching');
+          }, 160);
+        } else {
+          applyCardContent(data);
+          messageCard.classList.add('active');
+        }
+
+        activeFlowerIndex = index;
+      }
+
+      function closeMessageCard() {
+        messageCard.classList.remove('active', 'switching');
+        flowerUnits.forEach((el) => el.classList.remove('selected'));
+        activeFlowerIndex = null;
+      }
+
+      flowerUnits.forEach((flowerEl) => {
+        const index = Number(flowerEl.getAttribute('data-flower'));
+
+        flowerEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const blossom = flowerEl.querySelector('.flower-blossom');
+          const rect = (blossom || flowerEl).getBoundingClientRect();
+          const x = e.clientX || rect.left + rect.width / 2;
+          const y = e.clientY || rect.top + rect.height / 2;
+          showFlowerMessage(index, x, y);
+        });
+
+        flowerEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const blossom = flowerEl.querySelector('.flower-blossom');
+            const rect = (blossom || flowerEl).getBoundingClientRect();
+            showFlowerMessage(index, rect.left + rect.width / 2, rect.top + rect.height / 2);
+          }
+        });
+      });
+
+      cardCloseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeMessageCard();
+      });
+
+      // Cerrar suavemente si se toca el cielo vacío fuera de la tarjeta y las flores
+      document.addEventListener('click', (e) => {
+        if (!messageCard.classList.contains('active')) return;
+        if (!messageCard.contains(e.target) && !e.target.closest('.flower-unit') && !e.target.closest('#music-toggle')) {
+          closeMessageCard();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && messageCard.classList.contains('active')) {
+          closeMessageCard();
+        }
+      });
+
+      /* ==================== DESTELLOS Y CORAZONES DORADOS (DOM) ==================== */
+      const ROMANTIC_SYMBOLS = ['💛', '✨', '💛', '✦', '🌟', '💛', '✧'];
+
+      function emitRomanticBurst(x, y) {
+        const count = 14;
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('span');
+          el.className = 'floating-particle';
+          el.textContent = ROMANTIC_SYMBOLS[i % ROMANTIC_SYMBOLS.length];
+
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.1;
+          const distance = 55 + Math.random() * 95;
+          const dx = Math.cos(angle) * distance;
+          const dy = Math.sin(angle) * distance - (25 + Math.random() * 40);
+          const dur = (1.15 + Math.random() * 0.75).toFixed(2) + 's';
+          const size = (13 + Math.random() * 10).toFixed(0) + 'px';
+          const rotMid = ((Math.random() - 0.5) * 35).toFixed(1) + 'deg';
+          const rotEnd = ((Math.random() - 0.5) * 75).toFixed(1) + 'deg';
+
+          el.style.fontSize = size;
+          el.style.setProperty('--x0', `${x - 8}px`);
+          el.style.setProperty('--y0', `${y - 8}px`);
+          el.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+          el.style.setProperty('--dy', `${dy.toFixed(1)}px`);
+          el.style.setProperty('--dur', dur);
+          el.style.setProperty('--rotMid', rotMid);
+          el.style.setProperty('--rotEnd', rotEnd);
+
+          fxLayer.appendChild(el);
+          el.addEventListener('animationend', () => el.remove(), { once: true });
+        }
+      }
+
+      /* ==================== CIELO NOCTURNO EN CANVAS ==================== */
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const stars = [];
+      const floatingSparks = [];
+      const rockets = [];
+      const fireworkParticles = [];
+
+      const GOLD_PALETTE = [
+        { r: 255, g: 243, b: 176 }, // Champagne claro
+        { r: 255, g: 217, b: 90 },  // Amarillo dorado brillante
+        { r: 255, g: 193, b: 45 },  // Oro cálido
+        { r: 255, g: 230, b: 130 }, // Luz estelar cálida
+        { r: 245, g: 168, b: 28 }   // Ámbar suave
+      ];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initStarsAndSparks();
+      }
+
+      function initStarsAndSparks() {
+        stars.length = 0;
+        floatingSparks.length = 0;
+
+        const starCount = Math.min(150, Math.max(75, Math.floor((width * height) / 9500)));
+        for (let i = 0; i < starCount; i++) {
+          const isGoldTint = Math.random() < 0.35;
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * (height * 0.88),
+            radius: 0.5 + Math.random() * 1.45,
+            baseAlpha: 0.25 + Math.random() * 0.65,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.012 + Math.random() * 0.03,
+            color: isGoldTint ? '255, 236, 175' : '230, 240, 255'
+          });
+        }
+
+        const sparkCount = Math.min(42, Math.max(22, Math.floor(width / 34)));
+        for (let i = 0; i < sparkCount; i++) {
+          floatingSparks.push(createFloatingSpark(true));
+        }
+      }
+
+      function createFloatingSpark(randomY) {
+        const c = GOLD_PALETTE[Math.floor(Math.random() * GOLD_PALETTE.length)];
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : height + 12,
+          radius: 1 + Math.random() * 2.1,
+          vy: -(0.18 + Math.random() * 0.42),
+          swayAmp: 0.2 + Math.random() * 0.55,
+          swayFreq: 0.008 + Math.random() * 0.016,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.2 + Math.random() * 0.55,
+          color: `${c.r}, ${c.g}, ${c.b}`
+        };
+      }
+
+      /* Fuegos artificiales suaves y románticos en tonos dorados */
+      function launchGentleRocket() {
+        const startX = width * (0.15 + Math.random() * 0.7);
+        const targetX = startX + (Math.random() - 0.5) * 70;
+        const targetY = height * (0.13 + Math.random() * 0.28);
+        rockets.push({
+          x: startX,
+          y: height * 0.92,
+          targetX,
+          targetY,
+          vx: (targetX - startX) / 58,
+          vy: (targetY - height * 0.92) / 58,
+          age: 0,
+          maxAge: 58,
+          trail: []
+        });
+      }
+
+      function spawnFirework(x, y, grand) {
+        const count = grand ? 54 : 38;
+        const baseColor = GOLD_PALETTE[Math.floor(Math.random() * GOLD_PALETTE.length)];
+        const altColor = GOLD_PALETTE[Math.floor(Math.random() * GOLD_PALETTE.length)];
+
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
+          const speed = (grand ? 1.1 : 0.8) + Math.random() * (grand ? 2.4 : 1.75);
+          const c = i % 2 === 0 ? baseColor : altColor;
+          fireworkParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 0.92,
+            decay: 0.01 + Math.random() * 0.011,
+            gravity: 0.022,
+            drag: 0.982,
+            radius: 1.1 + Math.random() * 1.5,
+            twinklePhase: Math.random() * Math.PI * 2,
+            r: c.r,
+            g: c.g,
+            b: c.b
+          });
+        }
+      }
+
+      function spawnCanvasSparkBurst(x, y) {
+        for (let i = 0; i < 24; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 0.7 + Math.random() * 2.3;
+          const c = GOLD_PALETTE[Math.floor(Math.random() * GOLD_PALETTE.length)];
+          fireworkParticles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.5,
+            alpha: 1,
+            decay: 0.018 + Math.random() * 0.014,
+            gravity: 0.025,
+            drag: 0.975,
+            radius: 1.1 + Math.random() * 1.6,
+            twinklePhase: Math.random() * Math.PI * 2,
+            r: c.r,
+            g: c.g,
+            b: c.b
+          });
+        }
+      }
+
+      let lastFireworkTime = 0;
+      let nextFireworkDelay = 2400;
+
+      function renderSky(timestamp) {
+        ctx.clearRect(0, 0, width, height);
+
+        // 1. Estrellas parpadeantes
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.phase += s.speed;
+          const twinkle = 0.55 + 0.45 * Math.sin(s.phase);
+          const alpha = s.baseAlpha * twinkle;
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${s.color}, ${alpha.toFixed(3)})`;
+          ctx.fill();
+
+          // Pequeño destello en cruz para las estrellas más brillantes
+          if (s.radius > 1.55 && twinkle > 0.85) {
+            ctx.strokeStyle = `rgba(${s.color}, ${(alpha * 0.45).toFixed(3)})`;
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(s.x - 3.5, s.y);
+            ctx.lineTo(s.x + 3.5, s.y);
+            ctx.moveTo(s.x, s.y - 3.5);
+            ctx.lineTo(s.x, s.y + 3.5);
+            ctx.stroke();
+          }
+        }
+
+        // 2. Chispas doradas flotando suavemente hacia arriba
+        for (let i = 0; i < floatingSparks.length; i++) {
+          const sp = floatingSparks[i];
+          sp.phase += sp.swayFreq;
+          sp.x += Math.sin(sp.phase) * sp.swayAmp;
+          sp.y += sp.vy;
+
+          if (sp.y < -15) {
+            floatingSparks[i] = createFloatingSpark(false);
+            continue;
+          }
+
+          const pulse = 0.65 + 0.35 * Math.sin(sp.phase * 2.2);
+          const a = sp.alpha * pulse;
+
+          const grad = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, sp.radius * 3.2);
+          grad.addColorStop(0, `rgba(${sp.color}, ${a.toFixed(3)})`);
+          grad.addColorStop(0.5, `rgba(${sp.color}, ${(a * 0.35).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${sp.color}, 0)`);
+
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.radius * 3.2, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+        }
+
+        // 3. Lanzamiento periódico y sutil de fuegos artificiales dorados
+        if (timestamp - lastFireworkTime > nextFireworkDelay) {
+          lastFireworkTime = timestamp;
+          nextFireworkDelay = sceneStarted
+            ? 2300 + Math.random() * 2200
+            : 3600 + Math.random() * 2400;
+          launchGentleRocket();
+        }
+
+        // Actualizar estelas de cohetes suaves
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.trail.push({ x: r.x, y: r.y });
+          if (r.trail.length > 10) r.trail.shift();
+
+          r.x += r.vx;
+          r.y += r.vy;
+          r.vy += 0.012; // ligera curva natural
+          r.age++;
+
+          // Dibujar estela dorada tenue
+          for (let t = 0; t < r.trail.length; t++) {
+            const pt = r.trail[t];
+            const ratio = (t + 1) / r.trail.length;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 1.3 * ratio, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 220, 120, ${(ratio * 0.38).toFixed(3)})`;
+            ctx.fill();
+          }
+
+          if (r.age >= r.maxAge) {
+            spawnFirework(r.x, r.y, false);
+            rockets.splice(i, 1);
+          }
+        }
+
+        // 4. Partículas de fuegos artificiales dorados
+        ctx.globalCompositeOperation = 'lighter';
+        for (let i = fireworkParticles.length - 1; i >= 0; i--) {
+          const p = fireworkParticles[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+          p.twinklePhase += 0.22;
+
+          if (p.alpha <= 0.01) {
+            fireworkParticles.splice(i, 1);
+            continue;
+          }
+
+          const shimmer = 0.72 + 0.28 * Math.sin(p.twinklePhase);
+          const finalAlpha = Math.max(0, p.alpha * shimmer);
+
+          // Halo cálido
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius * 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.r}, ${p.g}, ${p.b}, ${(finalAlpha * 0.24).toFixed(3)})`;
+          ctx.fill();
+
+          // Núcleo brillante
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.r}, ${p.g}, ${p.b}, ${finalAlpha.toFixed(3)})`;
+          ctx.fill();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+
+        requestAnimationFrame(renderSky);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      requestAnimationFrame(renderSky);
+    })();
+  </script>
+</body>
+</html>
